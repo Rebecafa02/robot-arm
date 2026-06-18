@@ -1,0 +1,55 @@
+.root {
+    -fx-background-color: #edf0f4;
+}
+
+.status-bar {
+
+    -fx-padding: 20;
+    -fx-background-color: white;
+    -fx-border-color: #c8ccd1;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+
+.robot-area {
+
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #cfd4db;
+}
+
+.routine-panel {
+
+    -fx-padding: 15;
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+
+.title {
+
+    -fx-font-size: 26;
+    -fx-font-weight: bold;
+}
+
+.execute-button {
+
+    -fx-background-color: #32a852;
+    -fx-text-fill: white;
+    -fx-font-size: 20;
+    -fx-font-weight: bold;
+}
+
+.cancel-button {
+
+    -fx-background-color: #e85656;
+    -fx-text-fill: white;
+    -fx-font-size: 20;
+    -fx-font-weight: bold;
+}
+
+.back-button {
+
+    -fx-font-size: 18;
+}

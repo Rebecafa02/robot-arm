@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<BorderPane
+        xmlns:fx="http://javafx.com/fxml"
+        fx:controller="com.br.robot.controller.MainController">
+
+    <top>
+
+        <HBox spacing="60" styleClass="status-bar">
+
+            <Label fx:id="connectionLabel"
+                   text="⚪ Disconnected"/>
+
+            <Label fx:id="executionLabel"
+                   text="⏸ Idle"/>
+
+            <Label fx:id="limitLabel"
+                   text="✓ Ready"/>
+
+        </HBox>
+
+    </top>
+
+    <center>
+
+        <HBox spacing="15">
+
+            <!-- Área do Robô -->
+            <Pane fx:id="robotArea"
+                  prefWidth="900"
+                  styleClass="robot-area"/>
+
+            <!-- Painel Lateral -->
+            <VBox spacing="15"
+                  prefWidth="320"
+                  styleClass="routine-panel">
+
+                <Label text="ROUTINE"
+                       styleClass="title"/>
+
+                <Label fx:id="statusLabel"
+                       text="Status: Idle"/>
+
+                <ListView fx:id="routineList"
+                          prefHeight="150">
+
+                    <items>
+
+                        <FXCollections
+                                fx:factory="observableArrayList">
+
+                            <String fx:value="Pick and Place"/>
+
+                            <String fx:value="Assembly Test"/>
+
+                            <String fx:value="Movement Sequence A"/>
+
+                        </FXCollections>
+
+                    </items>
+
+                </ListView>
+
+                <Button text="▶ Execute"
+                        onAction="#executeRoutine"/>
+
+                <Button text="⏸ Pause"/>
+
+                <ProgressBar fx:id="progressBar"
+                             progress="0"
+                             prefWidth="280"/>
+
+                <Separator/>
+
+                <Label text="CONTROLE MANUAL"
+                       styleClass="title"/>
+
+                <Label text="Base"/>
+
+                <Slider fx:id="baseSlider"
+                        min="0"
+                        max="180"
+                        value="90"/>
+
+                <Label text="Ombro"/>
+
+                <Slider fx:id="shoulderSlider"
+                        min="0"
+                        max="180"
+                        value="90"/>
+
+                <Label text="Cotovelo"/>
+
+                <Slider fx:id="elbowSlider"
+                        min="0"
+                        max="180"
+                        value="90"/>
+
+                <Label text="Garra"/>
+
+                <Slider fx:id="gripperSlider"
+                        min="0"
+                        max="100"
+                        value="0"/>
+
+            </VBox>
+
+        </HBox>
+
+    </center>
+
+    <bottom>
+
+        <HBox spacing="20">
+
+            <Button text="← Back"
+                    styleClass="back-button"/>
+
+            <Pane HBox.hgrow="ALWAYS"/>
+
+            <Button text="⛔ CANCEL / STOP"
+                    styleClass="cancel-button"/>
+
+            <Button text="▶ Execute"
+                    styleClass="execute-button"/>
+
+        </HBox>
+
+    </bottom>
+
+</BorderPane>
