@@ -1,6 +1,7 @@
 package com.br.robot.controller;
 
 import com.br.robot.model.RobotState;
+import com.br.robot.serial.SerialConnection;
 import com.br.robot.view.RobotCanvas;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -47,10 +48,7 @@ public class MainController {
 
         robotCanvas.draw(robotState);
 
-    }
-
-    private void configureSliders() {
-
+        configureSliders();
     }
 
     @FXML
@@ -63,5 +61,55 @@ public class MainController {
         String routine = routineList.getSelectionModel().getSelectedItem();
 
         System.out.println("Executando: " + routine);
+    }
+
+    private void configureSliders() {
+
+        baseSlider.valueProperty().addListener((obs,o,n) -> {
+
+            robotState.setBase(n.doubleValue());
+
+            redraw();
+
+            sendCurrentState();
+        });
+
+        shoulderSlider.valueProperty().addListener((obs,o,n) -> {
+
+            robotState.setShoulder(n.doubleValue());
+
+            redraw();
+
+            sendCurrentState();
+        });
+
+        elbowSlider.valueProperty().addListener((obs,o,n) -> {
+
+            robotState.setElbow(n.doubleValue());
+
+            redraw();
+
+            sendCurrentState();
+        });
+
+        gripperSlider.valueProperty().addListener((obs,o,n) -> {
+
+            robotState.setGripper(n.doubleValue());
+
+            redraw();
+
+            sendCurrentState();
+        });
+    }
+
+    private void redraw() {
+
+        robotCanvas.draw(robotState);
+    }
+
+    private void sendCurrentState() {
+
+        SerialConnection serialConnection = new SerialConnection();
+        serialConnection.sendState(robotState);
     }
 }

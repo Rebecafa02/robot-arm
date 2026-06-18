@@ -53,3 +53,29 @@
 
     -fx-font-size: 18;
 }
+.slider .track {
+    -fx-pref-height: 6;
+}
+
+.slider .thumb {
+    -fx-pref-width: 18;
+    -fx-pref-height: 18;
+}
+
+.execute-button {
+
+    -fx-background-color: #39a94b;
+
+    -fx-background-radius: 8;
+
+    -fx-font-weight: bold;
+}
+
+.cancel-button {
+
+    -fx-background-color: #e34c4c;
+
+    -fx-background-radius: 8;
+
+    -fx-font-weight: bold;
+}

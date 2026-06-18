@@ -1,5 +1,6 @@
 package com.br.robot.serial;
 
+import com.br.robot.model.RobotState;
 import com.fazecast.jSerialComm.SerialPort;
 
 public class SerialConnection {
@@ -31,5 +32,14 @@ public class SerialConnection {
 
             port.closePort();
         }
+    }
+    public void sendState(RobotState state){
+        String command =
+                "BASE:" + (int) state.getBase()
+                        + ";OMBRO:" + (int) state.getShoulder()
+                        + ";COTOVELO:" + (int) state.getElbow()
+                        + ";GARRA:" + (int) state.getGripper()
+                        + "\n";
+        send(command);
     }
 }
